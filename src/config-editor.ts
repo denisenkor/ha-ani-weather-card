@@ -24,6 +24,7 @@ import { PRESET_ART } from './preset-art';
 import { CHEVRON, INFO, allSaid, allSwitch, bindSize, bindUnits, sizeRows, unitRows, picker, raf, reveal, row, section, sectionIcon, seg as kitSeg, select, storeAll, storedAll, sw, syncRows, why, type SectionIcon } from './editor-kit';
 import { readingsOf } from './readings';
 import { seasonalOf, type Season } from './seasons';
+import { localizeEditor } from './editor-localize';
 
 type Config = AnimatedWeatherCardConfig;
 type Option = { value: string; label: string };
@@ -339,6 +340,7 @@ export class AnimatedWeatherCardEditor extends HTMLElement implements LovelaceCa
 
         this.attachEventListeners();
         this.sync();
+        localizeEditor(this, this._hass);
         for (const key of this.openDrawers) this.applyDrawer(key);
         this.syncColorInputs();
         // A drawing plays no reveal: the attribute holds every transition off until it has painted

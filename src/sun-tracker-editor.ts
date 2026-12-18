@@ -12,6 +12,7 @@ import type { SunTrackerConfig } from './sun-tracker-card';
 import { getConfigEditorStyles } from './styles/editor';
 import { LIGHT_SEASONS, seasonalOf, type Season } from './seasons';
 import { TRACKER_TABLE, type RowContext } from './editor-rows';
+import { localizeEditor } from './editor-localize';
 import { allSaid, allSwitch, bindSeg, bindSelect, picker, raf, row, section, select, seg, storeAll, storedAll, sw, syncRows } from './editor-kit';
 
 let editors = 0;
@@ -115,6 +116,7 @@ export class AnimatedSunTrackerEditor extends HTMLElement {
         mountActionsEditor(this.querySelector('#st-actions') as HTMLElement, this._hass,
             readActions(this._config as Record<string, unknown>, this._config.sun_entity), patch => this._update(patch));
         this.sync();
+        localizeEditor(this, this._hass);
         const root = this.querySelector('.card-config');
         raf(() => raf(() => root?.removeAttribute('data-instant')));
     }

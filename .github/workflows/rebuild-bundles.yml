@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - automation/rebuild-russian-bundles
+      - automation/russian-editor-translation
     paths:
       - 'src/**'
       - 'package.json'
@@ -70,7 +71,7 @@ jobs:
             ),
           ]));
 
-          const phrases = ['Сейчас', 'Почасовой прогноз', 'Вернуться к текущему времени'];
+          const phrases = ['Сейчас', 'Почасовой прогноз', 'Вернуться к текущему времени', 'Показать все настройки', 'Сущность погоды', 'Макет и цвета', 'Ощущается как (датчик)'];
           const missing = phrases.filter(phrase =>
             ![...bundles.values()].some(content => content.includes(phrase))
           );
