@@ -207,7 +207,7 @@ const RU: FcWords = {
     chip_uv: ['УФ-индекс', 'УФ'], chip_wind: ['Ветер', 'Ветер'], chip_gust: ['Порывы ветра', 'Порывы'], chip_humidity: ['Влажность', 'Влажн.'], chip_dew: ['Точка росы', 'Роса'], chip_cloud: ['Облачность', 'Облака'], chip_pressure: ['Давление', 'Давл.'], name_gust: 'Порывы ветра',
     degrees: '{v} градусов', percent: '{v} процентов',
     day_row: '{day}: {cond}, минимум {lo}, максимум {hi}', day_now: ', сейчас {v}',
-    h: 'М', l: 'М', high_low: 'Максимум {h}, минимум {l}',
+    h: 'Макс.', l: 'Мин.', high_low: 'Максимум {h}, минимум {l}',
     rain: 'Дождь', snow: 'Снег', sleet: 'Мокрый снег', storms: 'Грозы',
     from: '{k} с {a}', from_to: '{k} с {a} до {b}', until: '{k} до {b}', all_day: '{k} весь день', all_night: '{k} всю ночь',
     until_bare: 'до {b}', all_day_bare: 'весь день', all_night_bare: 'всю ночь',
