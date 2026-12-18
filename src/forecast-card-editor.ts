@@ -12,6 +12,7 @@ import { GRAPH_OPTIONS, METRIC_OPTIONS } from './config-editor';
 import { getConfigEditorStyles } from './styles/editor';
 import { LIGHT_SEASONS, seasonalOf, type Season } from './seasons';
 import { FORECAST_TABLE, type RowContext } from './editor-rows';
+import { localizeEditor } from './editor-localize';
 import { allSaid, allSwitch, bindSeg, bindSelect, bindSize, bindUnits, sizeRows, unitRows, picker, raf, row, section, select, seg, storeAll, storedAll, sw, syncRows } from './editor-kit';
 
 const DAYS = ['0', '3', '5', '7', '10'].map(v => ({ value: v, label: v === '0' ? 'No days' : `${v} days` }));
@@ -116,6 +117,7 @@ export class AnimatedForecastCardEditor extends HTMLElement {
         this._updatePickers();
         this._bind();
         this.sync();
+        localizeEditor(this, this._hass);
         const root = this.querySelector('.card-config');
         raf(() => raf(() => root?.removeAttribute('data-instant')));
     }
