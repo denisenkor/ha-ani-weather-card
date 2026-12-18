@@ -409,9 +409,9 @@ export function formatDuration(hours: number, hass?: LocaleSource): string {
                 .format(h > 0 ? { hours: h, minutes: m } : { minutes: m });
         } catch { /* fall through */ }
     }
-    if (language.toLowerCase().split('-')[0] === 'uk') {
-        return h > 0 ? `${h}\u00a0год ${m}\u00a0хв` : `${m}\u00a0хв`;
-    }
+    const baseLanguage = language.toLowerCase().split('-')[0];
+    if (baseLanguage === 'uk') return h > 0 ? `${h}\u00a0год ${m}\u00a0хв` : `${m}\u00a0хв`;
+    if (baseLanguage === 'ru') return h > 0 ? `${h}\u00a0ч ${m}\u00a0мин` : `${m}\u00a0мин`;
     return h > 0 ? `${h}h ${m}m` : `${m}m`;
 }
 
@@ -437,8 +437,12 @@ export function formatDaylightChange(seconds: number, hass?: LocaleSource, signe
             if (text) return sign + text;
         } catch { /* fall through */ }
     }
-    const uk = language.toLowerCase().split('-')[0] === 'uk';
-    const unit: Record<string, string> = uk ? { hours: '\u00a0год', minutes: '\u00a0хв', seconds: '\u00a0с' } : { hours: 'h', minutes: 'm', seconds: 's' };
+    const baseLanguage = language.toLowerCase().split('-')[0];
+    const units: Record<string, Record<string, string>> = {
+        uk: { hours: '\u00a0год', minutes: '\u00a0хв', seconds: '\u00a0с' },
+        ru: { hours: '\u00a0ч', minutes: '\u00a0мин', seconds: '\u00a0с' },
+    };
+    const unit = units[baseLanguage] ?? { hours: 'h', minutes: 'm', seconds: 's' };
     return sign + Object.entries(parts).map(([k, v]) => `${v}${unit[k]}`).join(' ');
 }
 
